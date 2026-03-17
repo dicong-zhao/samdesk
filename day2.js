@@ -1,0 +1,40 @@
+const input = `
+45 47 48 50 51 52 54 51
+23 26 27 30 30
+40 41 44 47 49 51 55
+12 15 18 19 26
+78 81 83 84 83 84
+5 7 10 7 4
+`;
+
+function isSafe(report) {
+  let isIncreasing = null;
+
+  for (let i = 1; i < report.length; i++) {
+    const diff = report[i] - report[i - 1];
+
+    if (Math.abs(diff) < 1 || Math.abs(diff) > 3) return false;
+
+    if (diff > 0) {
+      if (isIncreasing === false) return false;
+      isIncreasing = true;
+    } else if (diff < 0) {
+      if (isIncreasing === true) return false;
+      isIncreasing = false;
+    } else {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+function countSafeReports(input) {
+  return input
+    .trim()
+    .split("\n")
+    .map(line => line.split(" ").map(Number))
+    .filter(isSafe).length;
+}
+
+console.log(countSafeReports(input));
